@@ -1,0 +1,16 @@
+name: Docker CI
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Pull Docker image
+        run: docker pull bemcnam/text-analyzer:latest
+
+      - name: Run tests
+        run: docker run --rm bemcnam/text-analyzer:latest
